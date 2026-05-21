@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% load static %}
+
+{% block title %}Servicios{% endblock %}
+
+{% block content %}
+{% for servicio in servicios %}
+<section class="page-section">
+  <div class="container">
+    <div class="product-item">
+      <div class="product-item-title d-flex">
+        <div class="bg-faded p-5 d-flex {% if forloop.counter|divisibleby:2 %}ml-auto ms-auto{% else %}mr-auto me-auto{% endif %} rounded">
+          <div class="product-item-description d-flex me-auto">
+            <div class="p-4">
+              <h2 class="section-heading mb-0">
+                <span class="section-heading-upper">{{ servicio.subtitle }}</span>
+                <span class="section-heading-lower">{{ servicio.title }}</span>
+              </h2>
+              <p class="mb-0 mt-3">{{ servicio.content }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% if servicio.imagen %}
+        <img class="product-item-img mx-auto d-flex rounded img-fluid mb-3 mb-lg-0" src="{{ servicio.imagen.url }}" alt="{{ servicio.title }}">
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+{% empty %}
+  <section class="page-section">
+    <div class="container text-center bg-faded p-5 rounded col-xl-9 mx-auto">
+        <h2 class="section-heading mb-0">
+          <span class="section-heading-lower">Próximamente más servicios...</span>
+        </h2>
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}
